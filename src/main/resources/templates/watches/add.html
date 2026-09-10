@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>新規登録</title>
+</head>
+
+<body>
+
+    <div class="container">
+        <form th:action="@{/watches/add}" th:object="${watch}" method="post">
+            <div class="form-header">
+                <h2>新規登録</h2>
+                <button type="button" id="closeButton" class="close-button">×</button>
+            </div>
+                <div class="form-item">
+                    <label for="brandId">ブランド名</label>
+                        <!-- <select id="brandId" name="brandId"> -->
+                        <select th:field="*{brandId}">
+                            <option value="">選択してください</option>
+                            <option value="1">CARTIER</option>
+                            <option value="2">SEIKO</option>
+                            <option value="3">RADO</option>
+                            <option value="4">CYMA</option>
+                            <option value="5">CITIZEN</option>
+                            <option value="6">SWATCH</option>
+                        </select>
+                        <p th:errors="*{brandId}"></p>
+                </div>
+                <div class="form-item">
+                    <label for="modelName">モデル *</label>
+                    <!-- <input type="text" id="modelName" name="modelName" placeholder="例:Pasha"> -->
+                    <input type="text" th:field="*{modelName}" name="modelName" placeholder="例:Pasha">
+                    <p th:errors="*{modelName}">
+                    </p>
+                    </div>
+
+                <div class="form-item">駆動方式
+
+                    <div class="selectType">
+                        <!-- <input type="radio" name="driveType" value="自動巻き" id="automatic" class="driveType"> -->
+                        <input type="radio" th:field="*{driveType}" value="自動巻き" id="automatic" class="driveType">
+                        <label for="automatic" class="modelType">自動巻き</label>
+
+                        <!-- <input type="radio" name="driveType" value="手巻き" id="manual" class="driveType"> -->
+                        <input type="radio" th:field="*{driveType}" value="手巻き" id="manual" class="driveType">
+                        <label for="manual" class="modelType">手巻き</label>
+
+                        <!-- <input type="radio" name="driveType" value="クォーツ" id="quartz" class="driveType"> -->
+                        <input type="radio" th:field="*{driveType}" value="クォーツ" id="quartz" class="driveType">
+                        <label for="quartz" class="modelType">クォーツ</label>
+                    </div>
+                    <p th:errors="*{driveType}"></p>
+                </div>
+                <div class="form-item">
+                    <label for="modelNumber">型番</label>
+                        <!-- <input type="text" id="modelNumber" name="modelNumber" placeholder="例:W31040H3"> -->
+                        <input type="text" th:field="*{modelNumber}" name="modelNumber" placeholder="例:W31040H3">
+                        <p th:errors="*{modelNumber}"></p>
+                </div>
+                <div class="form-item">
+                    <label for="lastMaintenanceAt">最終メンテナンス日</label>
+                    <input type="date" id="lastMaintenanceAt" name="lastMaintenanceAt">
+                    <p class="help-text">わからない場合は未記録で大丈夫です</p>
+                </div>
+                <div class="form-item">
+                    <label for="batteryUpdatedAt">最終電池交換日</label>
+                    <input type="date" id="batteryUpdatedAt" name="batteryUpdatedAt">
+                </div>
+                <!-- <div>最終使用日<div> -->
+                <div class="form-item">
+                    <label for="memo">メモ</label>
+                    <textarea name="memo" rows="5" cols="30" placeholder="メンテナンス詳細、思い出、購入日など" id="memo"></textarea>
+                    </div>
+                <!-- 最終使用日は登録後に「稼働」ボタンで更新する -->
+            <div class="form-buttons">
+                <button type="button" id="cancelButton">キャンセル</button>
+                <button type="submit" id="registerButton">登録する</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+
+</html>

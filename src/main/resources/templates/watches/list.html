@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <style>
+        table{
+            border:1px solid #000;
+        }
+    </style>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+<meta charset="UTF-8">
+<title>時計一覧</title>
+</head>
+<body>
+<h2>時計一覧</h2>
+<form th:action="@{/watches}" method="get">
+    <input type="text" name="modelName">
+    <button type="submit">検索</button>
+
+</form>
+<table>
+   <tr>
+    <th>ブランドID</th>
+    <th>モデル名</th>
+    <th>駆動方式</th>
+    <th>型番</th>
+	<th>詳細</th>
+    <th>稼働</th>
+   </tr>
+
+   <tr th:each="watch : ${watches}">
+    <td th:text="${watch.brandId}"></td>
+    <td th:text="${watch.modelName}"></td>
+    <td th:text="${watch.driveType}"></td>
+    <td th:text="${watch.modelNumber}"></td>
+	<td><a th:href="@{/watches/detail(id=${watch.id})}">詳細</a></td>
+    <td>
+        <form th:action="@{/watches/use}" method="post">
+            <input type="hidden" name="id" th:value="${watch.id}">
+            <button type="submit">稼働</button>
+        </form>
+    </td>
+   </tr>
+</table>
+
+</body>
+</html>
