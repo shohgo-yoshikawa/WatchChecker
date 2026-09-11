@@ -91,7 +91,7 @@ public class WatchController {
 	}
 	
 	//		@GetMapping("/watches")
-	//			public String list(Model model) {
+	//		public String list(Model model) {
 	//				List<Watch> watches = mapper.selectAll();
 	//				model.addAttribute("watches",watches);
 	//				return "watches/list";
