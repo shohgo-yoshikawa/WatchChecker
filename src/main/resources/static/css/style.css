@@ -155,4 +155,33 @@ body{
 	padding: 20px;
 }
 
+.watch-card{
+	display: flex;
+	justify-content: space-between;
+		background-color: #99a;
+	align-items: center;
+
+	border: 1px solid #ddd;
+	border-radius: 15px;
+
+	padding: 20px;
+	margin-bottom: 12px;
+}
+
+.watch-info{
+	background-color: #fff;
+	flex: 1;
+}
+
+.watch-info .brand{
+	margin: 0 0 5px;
+	/* 次ここから */
+}
+
+.watch-info h3{
+	margin: 0 0 10px;
+	background-color: #e99;
+	font-size: 18px;
+}
+
 
