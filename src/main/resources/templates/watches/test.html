@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+<div class="watch-list">
+
+    <div class="watch-card" th:each="watch : ${watches}">
+
+        <div class="watch-info">
+
+            <p class="brand"
+               th:text="${watch.brandId}">
+                CARTIER
+            </p>
+
+            <h3 th:text="${watch.modelName}">
+                Pasha
+            </h3>
+
+            <div class="watch-meta">
+                <span th:text="${watch.driveType}">
+                    自動巻き
+                </span>
+
+                <span th:if="${watch.lastUsedAt != null}">
+                    今日 稼働
+                </span>
+            </div>
+
+        </div>
+
+        <div class="watch-action">
+
+            <!-- 今日使っていない -->
+            <form th:if="${watch.lastUsedAt == null or !watch.lastUsedAt.equals(today)}"
+                  th:action="@{/watches/use}"
+                  method="post">
+
+                <input type="hidden"
+                       name="id"
+                       th:value="${watch.id}">
+
+                <button type="submit">
+                    ↻
+                    <span>稼働</span>
+                </button>
+
+            </form>
+
+            <!-- 今日使った -->
+            <div th:if="${watch.lastUsedAt != null and watch.lastUsedAt.equals(today)}"
+                 class="used-button">
+                ✓
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

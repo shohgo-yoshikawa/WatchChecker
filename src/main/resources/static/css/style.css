@@ -141,3 +141,18 @@ body{
 	background-color: #aaa;
 	color: #fff;
 }
+
+
+/* --------------
+コレクション画面
+---------------*/
+
+.watch-list{
+	width: 100%;
+	background-color: #aea;
+	max-width: 900px;
+	margin: 30px auto;
+	padding: 20px;
+}
+
+

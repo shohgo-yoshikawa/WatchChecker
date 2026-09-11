@@ -1,5 +1,6 @@
 package com.yoshikawa.watchchecker.controller;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import jakarta.validation.Valid;
@@ -31,6 +32,7 @@ public class WatchController {
 			watches = mapper.searchByModelName(modelName);
 		}
 		model.addAttribute("watches", watches);
+		model.addAttribute("today", LocalDate.now());
 		return "watches/list";
 	}
 
