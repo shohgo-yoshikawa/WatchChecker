@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
 
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/edit.js}" defer></script>
     <title>編集</title>
 </head>
 
@@ -12,7 +13,7 @@
 
     <div class="container">
         <form th:action="@{/watches/edit}" method="post">
-			<input type="hidden" name="id" th:value="${watch.id}">
+			<input type="hidden" id="watchId" name="id" th:value="${watch.id}">
             <div class="form-header">
                 <h2>編集</h2>
                 <button type="button" id="closeButton" class="close-button">×</button>

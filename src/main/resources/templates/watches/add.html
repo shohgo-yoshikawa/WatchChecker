@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
 
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/script.js}" defer></script>
     <title>新規登録</title>
 </head>
 
@@ -61,14 +62,15 @@
                         <input type="text" th:field="*{modelNumber}" placeholder="例:W31040H3">
                         <p th:errors="*{modelNumber}"></p>
                 </div>
-                <div class="form-item">
+                <div class="form-item" id="maintenanceItem">
                     <label for="lastMaintenanceAt">最終メンテナンス日</label>
-                    <input type="date" id="lastMaintenanceAt" name="lastMaintenanceAt">
+                    <!-- <input type="date" id="lastMaintenanceAt" name="lastMaintenanceAt"> -->
+                    <input type="date" th:field="*{lastMaintenanceAt}">
                     <p class="help-text">わからない場合は未記録で大丈夫です</p>
                 </div>
-                <div class="form-item">
+                <div class="form-item" id="batteryItem">
                     <label for="batteryUpdatedAt">最終電池交換日</label>
-                    <input type="date" id="batteryUpdatedAt" name="batteryUpdatedAt">
+                    <input type="date" th:field="*{lastMaintenanceAt}">
                 </div>
                 <!-- <div>最終使用日<div> -->
                 <div class="form-item">
@@ -82,7 +84,6 @@
             </div>
         </form>
     </div>
-
 </body>
 
 </html>

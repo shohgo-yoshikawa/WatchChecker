@@ -8,6 +8,7 @@
         }
     </style>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/script.js}" defer></script>
     <meta charset="UTF-8">
     <title>時計一覧</title>
 </head>
@@ -24,28 +25,57 @@
 
 
     <div class="watch-list">
-        <div class="watch-card" th:each="watch : ${watches}">
+        <div class="watch-card" th:each="watch : ${watches}" th:data-id="${watch.id}">
+            <!-- 押下すると時計の詳細 -->
+            <!-- <a th:href="@{/watches/detail(id=${watch.id})}" class="watch-info"> -->
             <div class="watch-info">
-                <p class="brand" th:text="${watch.brandId}">
+                <p class="brand" th:text="${watch.brandName}">
                     CARTIER
                 </p>
                 <h3 th:text="${watch.modelName}">Pasha</h3>
                 <div class="watch-meta">
+                    <!-- 駆動方式 -->
                     <span th:text="${watch.driveType}">自動巻き</span>
-                    <span th:if="${watch.lastUsedAt != null}">今日 稼働</span>
+
+                    <!-- クォーツの場合 -->
+                    <span th:if="${watch.driveType == 'クォーツ'}">稼動記録なし</span>
+
+                    <!--            -->
+                    <!-- 機械式の場合 -->
+                    <!--            -->
+                    <span th:if="${watch.driveType != 'クォーツ'}">
+
+                        <!-- 今日稼働 -->
+                        <span th:if="${watch.lastUsedAt != null
+                                    and watch.daysSinceLastUsed == 0}">
+                            今日 稼働</span>
+
+                        <!-- ◯日前稼働 -->
+                        <span th:if="${watch.lastUsedAt != null
+                                    and watch.daysSinceLastUsed >0}"
+                                th:text="${watch.daysSinceLastUsed + '日前稼働'}">3日前稼働</span>
+
+                    </span>
                 </div>
             </div>
 
 
             <div class="watch-action">
-                <!-- 今日使ってない場合 -->
-                <form th:if="${watch.lastUsedAt == null or !watch.lastUsedAt.equals(today)}" th:action="@{/watches/use}"
-                    method="post">
+                <!-- クォーツ -->
+                <div th:if="${watch.driveType == 'クォーツ'}" class="battery-button">
+                    <span>電池駆動</span>
+                </div>
+
+                <!-- 機械式で今日使ってない場合 -->
+                <form
+                    th:if="${watch.driveType !='クォーツ' and (watch.lastUsedAt == null or watch.daysSinceLastUsed > 0)}"
+                    th:action="@{/watches/use}" method="post">
                     <input type="hidden" name="id" th:value="${watch.id}">
                     <button type="submit">↻<span>稼働</span></button>
                 </form>
-                <!-- 今日使った場合 -->
-                <div th:if="${watch.lastUsedAt != null and watch.lastUsedAt.equals(today)}" class="used-button">✓</div>
+                <!-- 機械式で今日使った場合 -->
+                <div th:if="${watch.driveType !='クォーツ' and watch.daysSinceLastUsed == 0}"
+                    class="used-button">✓</div>
             </div>
         </div>
     </div>

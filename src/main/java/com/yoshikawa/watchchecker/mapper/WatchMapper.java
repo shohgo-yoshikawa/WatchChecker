@@ -12,21 +12,42 @@ import com.yoshikawa.watchchecker.domain.Watch;
 
 @Mapper
 public interface WatchMapper{
-		@Select("""
+	@Select("""
 			SELECT
-				id,
-				brand_id,
-				model_name,
-				drive_type,
-				model_number,
-				last_used_at,
-				last_maintenance_at,
-				battery_updated_at,
-				memo,
-				created_at
+				watches.id,
+				watches.brand_id,
+				brands.brand_name,
+				watches.model_name,
+				watches.drive_type,
+				watches.model_number,
+				watches.last_used_at,
+				watches.last_maintenance_at,
+				watches.battery_updated_at,
+				watches.memo,
+				watches.created_at
 			FROM watches
+			JOIN brands
+			ON watches.brand_id = brands.id
 		 """)
 		List<Watch> selectAll();
+	
+//		@Select("""
+//			SELECT
+//				id,
+//				brand_id,
+//				model_name,
+//				drive_type,
+//				model_number,
+//				last_used_at,
+//				last_maintenance_at,
+//				battery_updated_at,
+//				memo,
+//				created_at
+//			FROM watches
+//		 """)
+//		List<Watch> selectAll();
+		
+				
 		
 		@Insert("""
 				INSERT INTO watches(
@@ -52,18 +73,21 @@ public interface WatchMapper{
 		
 		@Select("""
 				SELECT
-					id,
-					brand_id,
-					model_name,
-					drive_type,
-					model_number,
-					last_used_at,
-					last_maintenance_at,
-					battery_updated_at,
-					memo,
-					created_at
+					watches.id,
+					watches.brand_id,
+					brands.brand_name,
+					watches.model_name,
+					watches.drive_type,
+					watches.model_number,
+					watches.last_used_at,
+					watches.last_maintenance_at,
+					watches.battery_updated_at,
+					watches.memo,
+					watches.created_at
 				FROM watches
-				WHERE id = #{id}
+				JOIN brands
+				ON watches.brand_id = brands.id
+				WHERE watches.id = #{id}
 				""")
 		Watch selectById(Integer id);	
 		

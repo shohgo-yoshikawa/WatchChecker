@@ -149,7 +149,7 @@ body{
 
 .watch-list{
 	width: 100%;
-	background-color: #aea;
+	/* background-color: #aea; */
 	max-width: 900px;
 	margin: 30px auto;
 	padding: 20px;
@@ -162,7 +162,8 @@ body{
 .watch-card{
 	display: flex;
 	justify-content: space-between;
-		background-color: #99a;
+		/* background-color: #99a; */
+		background-color: #fff;
 	align-items: center;
 
 	border: 1px solid #ddd;
@@ -170,27 +171,33 @@ body{
 
 	padding: 20px;
 	margin-bottom: 12px;
+	cursor: pointer;
 }
 
 .watch-info{
 	background-color: #fff;
 	flex: 1;
+	color: #111;
+	text-decoration: none;
 }
 
 .watch-info .brand{
 	margin: 0 0 5px;
 	/* 次ここから */
+	font-size: 11px;
+	letter-spacing: 2px;
+	color: #777;
 }
 
 .watch-info h3{
 	margin: 0 0 10px;
-	background-color: #e99;
+	/* background-color: #e99; */
 	font-size: 18px;
 }
 
 .watch-meta{
 	display: flex;
-	background-color: #699;
+	/* background-color: #699; */
 	gap: 10px;
 	font-size: 12px;
 	color: #777;
@@ -204,6 +211,7 @@ body{
 
 .watch-action{
 	margin-left: 15px;
+	cursor: default;
 }
 
 @media (min-width:800px){
@@ -226,7 +234,7 @@ body{
 
 	background-color: #111;
 	color:#fff;
-	
+
 	border-radius: 50%;
 
 	font-size: 30px;
@@ -250,7 +258,7 @@ body{
 	justify-content: center;
 	align-items: center;
 
-	cursor:pointer;
+	cursor:default;
 }
 
 .watch-action button{
@@ -263,4 +271,168 @@ body{
 
 .used-button{
 	font-size: 24px;
+}
+
+.battery-button{
+	width: 60px;
+	height: 60px;
+
+	border:1px solid #ddd;
+	border-radius:50%;
+
+	background-color: #fff;
+	color:#777;
+
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	font-size: 12px;
+}
+
+.detail-container{
+	width: 100%;
+	max-width: 640px;
+	margin: 0 auto;
+	padding: 12px 8px 40px;
+}
+
+.detail-header{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 28px;
+}
+
+.list-link,.edit-link{
+	color: #555;
+	font-size: 13px;
+	text-decoration: none;
+}
+
+.detail-title{
+	margin-bottom: 18px;
+}
+
+.detail-title .brand{
+	margin: 0 0 5px;
+	font-size: 11px;
+	letter-spacing: 2px;
+}
+
+.detail-title h2{
+	margin: 0 0 8px;
+	font-size: 25px;
+	font-weight: 500;
+	color: #777;;
+}
+
+use-status{
+	margin: 0;
+	font-size: 13px;
+	color: #777;
+}
+
+/* 稼働記録ボタン */
+.detail-use-form{
+	margin-bottom: 26px;
+}
+
+.detail-use-button{
+	width: 100%;
+	padding: 13px;
+	border: none;
+	border-radius: 15px;
+	background-color: #222;
+	color: #fff;
+	font-size: 13px;
+	cursor: pointer;
+}
+
+/* クォーツ表示 */
+.detail-battery-button{
+	width: 100%;
+	margin-bottom: 26px;
+	padding: 13px;
+	border:1px solid #ddd;
+	border-radius: 15px;
+	background-color: #fff;
+	color: 777;
+	text-align: center;
+	font-size: 12px;
+}
+
+/* 時計情報 */
+.detail-info{
+	background-color: #fff;
+	border:1px solid #ddd;
+	border-radius: 15px;
+	overflow: hidden;
+}
+
+.detail-row{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	min-height: 39px;
+	padding: 10px 14px;
+	border-bottom: 1px solid #ddd;
+	font-size: 12px;
+}
+
+.detail-row:last-child{
+	border-bottom: none;
+}
+
+.detail-label{
+	color:#777;
+}
+
+/* メモ */
+.detail-memo{
+	margin-top: 20px;
+}
+
+.memo-label{
+	margin-bottom: 0 0 6px;
+	font-size:11px;
+	color: #777;
+}
+
+.memo-box{
+	min-height: 55px;
+	padding: 15px;
+	background-color: #fff;
+	border: 1px solid #ddd;
+	border-radius: 15px;
+	font-size: 12px;
+}
+
+/* 削除 */
+.delete-form{
+	margin-top: 26px;
+}
+
+.delete-button{
+	width: 100%;
+	padding: 12px;
+	border: 1px solid #ddd;
+	border-radius: 15px;
+	background-color: transparent;
+	color: #d33;
+	font-size: 12px;
+	cursor: pointer;
+}
+
+.detail-used-button{
+	width: 100%;
+	margin-bottom: 26px;
+	padding: 13px;
+	border: none;
+	border-radius: 15px;
+	background-color: transparent;
+	border:2px solid #ddd;
+	background-color: #fff;
+	color: #777;
+	text-align: center;
+	font-size: 13px;
 }
