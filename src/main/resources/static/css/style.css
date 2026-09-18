@@ -18,10 +18,9 @@ body{
 	width: 100%;
 	max-width:400px;
 	margin: 30px auto;
-	padding: 25px;
 	color:#111;
 	background-color: #fff;
-	padding: 5px 20px;
+	padding: 25px 20px;
 	border-radius: 15px;
 	box-shadow: 0px 4px 15px rgba(0,0,0,0.15);;
 }
@@ -62,6 +61,7 @@ body{
 }
 
 .form-item input[type="text"],
+.form-item input[type="password"],
 .form-item input[type="date"],
 .form-item select,
 .form-item textarea{
@@ -138,7 +138,12 @@ body{
 }
 
 #registerButton{
-	background-color: #aaa;
+	background-color: #777;
+	color: #fff;
+}
+
+#registerButton:hover{
+	background-color: #111;
 	color: #fff;
 }
 
@@ -146,6 +151,33 @@ body{
 /* --------------
 コレクション画面
 ---------------*/
+
+
+.list-header{
+	max-width: 900px;
+	margin: 30px auto 0;
+	padding: 0 20px;
+
+	display: flex;
+	justify-content:space-between;
+	align-items: center;
+	/* background-color: #adf; */
+}
+
+.list-header{
+	margin: 0;
+}
+
+.logout-link{
+	color: #777;
+	font-size: 12px;
+	text-decoration: none;
+}
+
+.logout-link:hover{
+	color: #111;
+}
+
 
 .watch-list{
 	width: 100%;
@@ -435,4 +467,73 @@ use-status{
 	color: #777;
 	text-align: center;
 	font-size: 13px;
+}
+
+/* ----------------
+ログイン画面
+-----------------*/
+.login-container{
+	width: 100%;
+	max-width: 400px;
+	margin: 80px auto;
+	padding: 35px 30px;
+
+	border-radius: 15px;
+	border: 1px solod #ddd;
+	background-color: #fff;
+
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.login-container h1{
+	margin: 0;
+	text-align: center;
+	/* background-color: #423; */
+	font-size: 26px;
+	color:#111;
+}
+
+.login-subtitle{
+	margin: 8px 0 30px;
+	text-align: center;
+	font-size: 13px;
+	color: #777;
+
+	/* background-color: #ddf; */
+}
+
+.login-button{
+	width:100%;
+	padding: 12px;
+
+	border: none;
+	border-radius: 7px;
+
+	background-color: #111;
+	color: #fff;
+
+	font-size: 14px;
+	cursor: pointer;
+}
+
+.login-button:hover{
+	opacity:0.8;
+}
+
+.login-error{
+	margin: 0 0 15px;
+	font-size: 13px;
+	color: #c00;
+}
+
+.logout-message{
+	margin: 0 0 15px;
+	font-size: 13px;
+	color: #555;
+}
+
+.error-message{
+	margin: 6px 0 0;
+	font-size: 12px;
+	color: #c00;
 }

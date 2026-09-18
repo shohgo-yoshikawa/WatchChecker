@@ -8,7 +8,7 @@
 </head>
 
 <body>
-    <div class="login_container">
+    <div class="login-container">
         <h1>WatchChecker</h1>
         <p class="login-subtitle">腕時計管理システム</p>
         <form th:action="@{/login}" method="post">
@@ -25,6 +25,9 @@
 
             <p class="login-error" th:if="${error}" th:text="${error}">
                 ログインIDまたはパスワードが正しくありません
+            </p>
+            <p class="logout-message" th:if="${param.logout}">
+                ログアウトしました
             </p>
 
             <button type="submit" class="login-button">

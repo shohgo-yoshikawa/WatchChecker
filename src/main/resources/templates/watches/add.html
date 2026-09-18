@@ -18,7 +18,7 @@
                 <button type="button" id="closeButton" class="close-button">×</button>
             </div>
                 <div class="form-item">
-                    <label for="brandId">ブランド名</label>
+                    <label for="brandId">ブランド名 *</label>
                         <!-- <select id="brandId" name="brandId"> -->
                         <select th:field="*{brandId}">
                             <option value="">選択してください</option>
@@ -29,13 +29,17 @@
                             <option value="5">CITIZEN</option>
                             <option value="6">SWATCH</option>
                         </select>
-                        <p th:errors="*{brandId}"></p>
+                        <p class="error-message"
+                        th:if="${#fields.hasErrors('brandId')}"
+                        th:errors="*{brandId}"></p>
                 </div>
                 <div class="form-item">
                     <label for="modelName">モデル *</label>
                     <!-- <input type="text" id="modelName" name="modelName" placeholder="例:Pasha"> -->
                     <input type="text" th:field="*{modelName}" placeholder="例:Pasha">
-                    <p th:errors="*{modelName}">
+                    <p class="error-message"
+                    th:if="${#fields.hasErrors('modelName')}"
+                    th:errors="*{modelName}">
                     </p>
                     </div>
 
@@ -57,10 +61,12 @@
                     <p th:errors="*{driveType}"></p>
                 </div>
                 <div class="form-item">
-                    <label for="modelNumber">型番</label>
+                    <label for="modelNumber">型番 *</label>
                         <!-- <input type="text" id="modelNumber" name="modelNumber" placeholder="例:W31040H3"> -->
                         <input type="text" th:field="*{modelNumber}" placeholder="例:W31040H3">
-                        <p th:errors="*{modelNumber}"></p>
+                        <p class="error-message"
+                        th:if="${#fields.hasErrors('modelNumber')}"
+                        th:errors="*{modelNumber}"></p>
                 </div>
                 <div class="form-item" id="maintenanceItem">
                     <label for="lastMaintenanceAt">最終メンテナンス日</label>
@@ -71,6 +77,7 @@
                 <div class="form-item" id="batteryItem">
                     <label for="batteryUpdatedAt">最終電池交換日</label>
                     <input type="date" th:field="*{lastMaintenanceAt}">
+                    <p class="help-text">わからない場合は未記録で大丈夫です</p>
                 </div>
                 <!-- <div>最終使用日<div> -->
                 <div class="form-item">

@@ -66,6 +66,11 @@ public class WatchController {
 	//時計登録画面
 	@GetMapping("/watches/add")
 	public String add(Model model) {
+		
+		if(session.getAttribute("loginAdmin") == null) {
+			return "redirect:/login";
+		}
+		
 		Watch watch = new Watch();
 		watch.setDriveType("自動巻き");
 		model.addAttribute("watch", watch);
@@ -102,7 +107,11 @@ public class WatchController {
 		return "redirect:/watches";
 	}	
 	
-	
+	@GetMapping("/logout")
+	public String logout() {
+		session.invalidate();
+		return "redirect:/login?logout";
+	}
 
 	@PostMapping("/watches/add")
 	public String add(@Valid Watch watch, BindingResult result) {
@@ -119,6 +128,11 @@ public class WatchController {
 
 	@GetMapping("/watches/detail")
 	public String detail(Integer id, Model model) {
+		
+		if(session.getAttribute("loginAdmin") == null) {
+			return "redirect:/login";
+		}
+		
 		Watch watch = mapper.selectById(id);
 		model.addAttribute("watch", watch);
 		return "watches/detail";
@@ -126,28 +140,52 @@ public class WatchController {
 
 	@GetMapping("/watches/edit")
 	public String edit(Integer id, Model model) {
+		
+		if(session.getAttribute("loginAdmin") == null ) {
+			return "redirect:/login";
+		}
+		
 		Watch watch = mapper.selectById(id);
 		model.addAttribute("watch", watch);
 		return "watches/edit";
 	}
 
 	@PostMapping("/watches/edit")
-	public String update(Watch watch) {
+	public String update(@Valid Watch watch, BindingResult result) {
+		
+		if(session.getAttribute("loginAdmin") == null) {
+			return "redirect:/login";
+		}
+		
+		if(result.hasErrors()) {
+			return "watches/edit";
+		}
+		
 		mapper.update(watch);
 		return "redirect:/watches";
 	}
 
 	@PostMapping("/watches/delete")
 	public String delete(Integer id) {
+		
+		if(session.getAttribute("loginAdmin") == null) {
+			return "redirect:/login";
+		}
+		
 		mapper.deleteById(id);
 		return "redirect:/watches";
 	}
 
 	@PostMapping("/watches/use")
 	public String use(Integer id) {
+		if (session.getAttribute("loginAdmin") == null) {
+			return "redirect:/login";
+		}
+		
 		mapper.updateLastUsedAt(id);
-		//		return "redirect:/watches";
-		return "redirect:/watches/detail?id=" + id;
+//				return "redirect:/watches";
+//		return "redirect:/watches/detail?id=" + id;
+		return "redirect:/watches?usedId=" + id;
 	}
 
 	//		@GetMapping("/watches")

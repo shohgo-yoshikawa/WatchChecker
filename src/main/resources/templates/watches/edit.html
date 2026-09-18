@@ -12,61 +12,75 @@
 <body>
 
     <div class="container">
-        <form th:action="@{/watches/edit}" method="post">
-			<input type="hidden" id="watchId" name="id" th:value="${watch.id}">
+        <form th:action="@{/watches/edit}" th:object="${watch}" method="post">
+            <input type="hidden" id="watchId" name="id" th:value="${watch.id}">
             <div class="form-header">
                 <h2>編集</h2>
                 <button type="button" id="closeButton" class="close-button">×</button>
             </div>
-                <div class="form-item">
-                    <label for="brandId">ブランド名</label>
-                        <select id="brandId" name="brandId">
-                            <option value="1" th:selected="${watch.brandId == 1}">CARTIER</option>
-                            <option value="2" th:selected="${watch.brandId == 2}">SEIKO</option>
-                            <option value="3" th:selected="${watch.brandId == 3}">RADO</option>
-                            <option value="4" th:selected="${watch.brandId == 4}">CYMA</option>
-                            <option value="5" th:selected="${watch.brandId == 5}">CITIZEN</option>
-                            <option value="6" th:selected="${watch.brandId == 6}">SWATCH</option>
-                        </select>
-                </div>
-                <div class="form-item">
-                    <label for="modelName">モデル *</label>
-                    <input type="text" id="modelName" name="modelName" th:value="${watch.modelName}">
-                    </div>
+            <div class="form-item">
+                <label for="brandId">ブランド名</label>
+                <select id="brandId" name="brandId">
+                    <option value="1" th:selected="${watch.brandId == 1}">CARTIER</option>
+                    <option value="2" th:selected="${watch.brandId == 2}">SEIKO</option>
+                    <option value="3" th:selected="${watch.brandId == 3}">RADO</option>
+                    <option value="4" th:selected="${watch.brandId == 4}">CYMA</option>
+                    <option value="5" th:selected="${watch.brandId == 5}">CITIZEN</option>
+                    <option value="6" th:selected="${watch.brandId == 6}">SWATCH</option>
+                </select>
 
-                <div class="form-item">駆動方式
+                <p class="error-message"
+                th:if="${#fields.hasErrors('brandId')}"
+                th:errors="*brandId">
 
-                    <div class="selectType">
-                        <input type="radio" name="driveType" value="自動巻き" id="automatic" class="driveType" th:checked="${watch.driveType == '自動巻き'}">
-                        <label for="automatic" class="modelType">自動巻き</label>
+                </p>
+            </div>
+            <div class="form-item">
+                <label for="modelName">モデル *</label>
+                <input type="text" id="modelName" name="modelName" th:value="${watch.modelName}">
+                <p class="error-message" th:if="${#fields.hasErrors ('modelName')}" th:errors="*{modelName}">
+                </p>
+            </div>
 
-                        <input type="radio" name="driveType" value="手巻き" id="manual" class="driveType" th:checked="${watch.driveType == '手巻き'}">
-                        <label for="manual" class="modelType">手巻き</label>
+            <div class="form-item">駆動方式
 
-                        <input type="radio" name="driveType" value="クォーツ" id="quartz" class="driveType" th:checked="${watch.driveType == 'クォーツ'}">
-                        <label for="quartz" class="modelType">クォーツ</label>
-                    </div>
+                <div class="selectType">
+                    <input type="radio" name="driveType" value="自動巻き" id="automatic" class="driveType"
+                        th:checked="${watch.driveType == '自動巻き'}">
+                    <label for="automatic" class="modelType">自動巻き</label>
+
+                    <input type="radio" name="driveType" value="手巻き" id="manual" class="driveType"
+                        th:checked="${watch.driveType == '手巻き'}">
+                    <label for="manual" class="modelType">手巻き</label>
+
+                    <input type="radio" name="driveType" value="クォーツ" id="quartz" class="driveType"
+                        th:checked="${watch.driveType == 'クォーツ'}">
+                    <label for="quartz" class="modelType">クォーツ</label>
                 </div>
-                <div class="form-item">
-                    <label for="modelNumber">型番</label>
-                        <input type="text" id="modelNumber" name="modelNumber" th:value="${watch.modelNumber}">
-                </div>
-                <div class="form-item">
-                    <label for="lastMaintenanceAt">最終メンテナンス日</label>
-                    <input type="date" id="lastMaintenanceAt" name="lastMaintenanceAt" th:value="${watch.lastMaintenanceAt}">
-                    <p class="help-text">わからない場合は未記録で大丈夫です</p>
-                </div>
-                <div class="form-item">
-                    <label for="batteryUpdatedAt">最終電池交換日</label>
-                    <input type="date" id="batteryUpdatedAt" name="batteryUpdatedAt" th:value="${watch.batteryUpdatedAt}">
-                </div>
-                <!-- <div>最終使用日<div> -->
-                <div class="form-item">
-                    <label for="memo">メモ</label>
-                    <textarea name="memo" rows="5" cols="30" id="memo" th:text="${watch.memo}" >
+            </div>
+            <div class="form-item">
+                <label for="modelNumber">型番</label>
+                <input type="text" id="modelNumber" name="modelNumber" th:value="${watch.modelNumber}">
+                <p class="error-message" th:if="${#fields.hasErrors('modelNumber')}" th:errors="*{modelNumber}">
+                </p>
+            </div>
+            <div class="form-item">
+                <label for="lastMaintenanceAt">最終メンテナンス日</label>
+                <input type="date" id="lastMaintenanceAt" name="lastMaintenanceAt"
+                    th:value="${watch.lastMaintenanceAt}">
+                <p class="help-text">わからない場合は未記録で大丈夫です</p>
+            </div>
+            <div class="form-item">
+                <label for="batteryUpdatedAt">最終電池交換日</label>
+                <input type="date" id="batteryUpdatedAt" name="batteryUpdatedAt" th:value="${watch.batteryUpdatedAt}">
+            </div>
+            <!-- <div>最終使用日<div> -->
+            <div class="form-item">
+                <label for="memo">メモ</label>
+                <textarea name="memo" rows="5" cols="30" id="memo" th:text="${watch.memo}">
                     </textarea>
-                    </div>
-                <!-- 最終使用日は登録後に「稼働」ボタンで更新する -->
+            </div>
+            <!-- 最終使用日は登録後に「稼働」ボタンで更新する -->
             <div class="form-buttons">
                 <button type="button" id="cancelButton">キャンセル</button>
                 <button type="submit" id="registerButton">登録する</button>

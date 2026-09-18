@@ -93,3 +93,19 @@ document.querySelectorAll(".watch-action")
             event.stopPropagation();
         });
     });
+
+    const params = new URLSearchParams(window.location.search);
+    const usedId = params.get("usedId");
+
+    if(usedId){
+        const card = document.querySelector(
+            `.watch-card[data-id="${usedId}"]`
+        );
+
+        if(card){
+            card.scrollIntoView({
+                behavior: "smooth",
+                block:"center"
+            });
+        }
+    }

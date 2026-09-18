@@ -28,6 +28,7 @@ public interface WatchMapper{
 			FROM watches
 			JOIN brands
 			ON watches.brand_id = brands.id
+			ORDER BY watches.created_at ASC
 		 """)
 		List<Watch> selectAll();
 	
