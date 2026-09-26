@@ -162,7 +162,8 @@ public class WatchController {
 		}
 		
 		mapper.update(watch);
-		return "redirect:/watches";
+//		return "redirect:/watches";
+		return "redirect:/watches/detail?id=" + watch.getId();
 	}
 
 	@PostMapping("/watches/delete")
@@ -185,7 +186,8 @@ public class WatchController {
 		mapper.updateLastUsedAt(id);
 //				return "redirect:/watches";
 //		return "redirect:/watches/detail?id=" + id;
-		return "redirect:/watches?usedId=" + id;
+//		return "redirect:/watches?usedId=" + id;
+		return "redirect:/watches/detail?id=" + id;
 	}
 
 	//		@GetMapping("/watches")

@@ -38,7 +38,7 @@
                 <h3 th:text="${watch.modelName}">Pasha</h3>
                 <div class="watch-meta">
                     <!-- 駆動方式 -->
-                    <span th:text="${watch.driveType}">自動巻き</span>
+                    <span th:text="${watch.driveType}" class="drive-type">自動巻き</span>
 
                     <!-- クォーツの場合 -->
                     <span th:if="${watch.driveType == 'クォーツ'}">稼動記録なし</span>
@@ -46,7 +46,8 @@
                     <!--            -->
                     <!-- 機械式の場合 -->
                     <!--            -->
-                    <span th:if="${watch.driveType != 'クォーツ'}">
+                    <span th:if="${watch.driveType != 'クォーツ'}"
+                            class="use-status">
 
                         <!-- 今日稼働 -->
                         <span th:if="${watch.lastUsedAt != null
@@ -72,9 +73,9 @@
                 <!-- 機械式で今日使ってない場合 -->
                 <form
                     th:if="${watch.driveType !='クォーツ' and (watch.lastUsedAt == null or watch.daysSinceLastUsed > 0)}"
-                    th:action="@{/watches/use}" method="post">
+                    th:action="@{/watches/use}" method="post" class="checkedForm">
                     <input type="hidden" name="id" th:value="${watch.id}">
-                    <button type="submit">↻<span>稼働</span></button>
+                    <button type="submit" class="watch-use-button">↻<span>稼働</span></button>
                 </form>
                 <!-- 機械式で今日使った場合 -->
                 <div th:if="${watch.driveType !='クォーツ' and watch.daysSinceLastUsed == 0}"

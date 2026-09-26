@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
 
     <link rel="stylesheet" th:href="@{/css/style.css}">
-    <script th:src="@{/js/edit.js}" defer></script>
+    <script th:src="@{/js/script.js}" defer></script>
     <title>編集</title>
 </head>
 
@@ -29,9 +29,7 @@
                     <option value="6" th:selected="${watch.brandId == 6}">SWATCH</option>
                 </select>
 
-                <p class="error-message"
-                th:if="${#fields.hasErrors('brandId')}"
-                th:errors="*brandId">
+                <p class="error-message" th:if="${#fields.hasErrors('brandId')}" th:errors="*brandId">
 
                 </p>
             </div>
@@ -64,15 +62,18 @@
                 <p class="error-message" th:if="${#fields.hasErrors('modelNumber')}" th:errors="*{modelNumber}">
                 </p>
             </div>
-            <div class="form-item">
+            <!-- <div class="form-item" th:if="${watch.driveType != 'クォーツ'}"> -->
+            <div class="form-item" id="maintenanceItem">
                 <label for="lastMaintenanceAt">最終メンテナンス日</label>
                 <input type="date" id="lastMaintenanceAt" name="lastMaintenanceAt"
                     th:value="${watch.lastMaintenanceAt}">
                 <p class="help-text">わからない場合は未記録で大丈夫です</p>
             </div>
-            <div class="form-item">
+            <!-- <div class="form-item" th:if="${watch.driveType == 'クォーツ'}"> -->
+            <div class="form-item" id="batteryItem">
                 <label for="batteryUpdatedAt">最終電池交換日</label>
                 <input type="date" id="batteryUpdatedAt" name="batteryUpdatedAt" th:value="${watch.batteryUpdatedAt}">
+                <p class="help-text">わからない場合は未記録で大丈夫です</p>
             </div>
             <!-- <div>最終使用日<div> -->
             <div class="form-item">

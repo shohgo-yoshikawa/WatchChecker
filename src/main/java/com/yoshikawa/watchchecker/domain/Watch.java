@@ -27,14 +27,13 @@ public class Watch {
 	private String driveType;
 
 	@NotBlank(message = "型番を入力してください")
-	@Size(max = 20, message = "型番は２０字以内で入力してください")
+	@Size(max = 20, message = "型番は20字以内で入力してください")
 	private String modelNumber;
 
 	private LocalDate lastUsedAt;
 	private LocalDate lastMaintenanceAt;
 	private LocalDate batteryUpdatedAt;
-
-	@Size(max = 500, message = "メモは500文字以内で入力してください")
+	@Size(max = 500, message = "メモは500字以内で入力してください")
 	private String memo;
 	private LocalDateTime createdAt;
 	

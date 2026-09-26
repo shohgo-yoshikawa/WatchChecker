@@ -1,6 +1,6 @@
 @charset "UTF-8";
 
-*{
+* {
 	box-sizing: border-box;
 	list-style: none;
 	text-decoration: none;
@@ -8,34 +8,35 @@
 
 }
 
-body{
-	margin:0;
+body {
+	margin: 0;
 	background-color: #eee;
 	font-family: sans-serif;
 }
 
-.container{
+.container {
 	width: 100%;
-	max-width:400px;
+	max-width: 400px;
 	margin: 30px auto;
-	color:#111;
+	color: #111;
 	background-color: #fff;
 	padding: 25px 20px;
 	border-radius: 15px;
-	box-shadow: 0px 4px 15px rgba(0,0,0,0.15);;
+	box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.15);
+	;
 }
 
 
 
 
-.form-header{
+.form-header {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
 	margin-bottom: 25px;
 }
 
-.form-header h2{
+.form-header h2 {
 	margin: 0;
 	font-size: 20px;
 }
@@ -45,26 +46,26 @@ body{
 	margin-bottom: 10px;
 } */
 
-.close-button{
+.close-button {
 	border: none;
 	background: none;
 	font-size: 22px;
 	cursor: pointer;
 }
 
-.form-item{
+.form-item {
 	margin-bottom: 20px;
 }
 
-.form-item label{
-	display:block;
+.form-item label {
+	display: block;
 }
 
 .form-item input[type="text"],
 .form-item input[type="password"],
 .form-item input[type="date"],
 .form-item select,
-.form-item textarea{
+.form-item textarea {
 	width: 100%;
 	padding: 10px 10px;
 	border: 1px solid #ddd;
@@ -73,24 +74,24 @@ body{
 	font-size: 14px;
 }
 
-.form-item textarea{
+.form-item textarea {
 	min-height: 70px;
 	resize: vertical;
 }
 
-.help-text{
+.help-text {
 	margin: 6px 0 0 0;
 	font-size: 12px;
 	color: #777;
 }
 
-.container input[type=radio]{
+.container input[type=radio] {
 	display: none;
 }
 
-.container input[type=radio]:checked + .modelType{
+.container input[type=radio]:checked+.modelType {
 	background-color: #111;
-	color:#fff;
+	color: #fff;
 }
 
 /* .driveType{
@@ -103,46 +104,47 @@ body{
 	cursor: pointer;
 } */
 
-.modelType:hover{
-	border: 1px solid #777;;
+.modelType:hover {
+	border: 1px solid #777;
+	;
 }
 
 
-.selectType{
+.selectType {
 	display: flex;
-	column-gap:8px;
+	column-gap: 8px;
 }
 
-.modelType{
-	flex:1;
+.modelType {
+	flex: 1;
 	padding: 10px;
 	margin: 0;
-	border:1px solid #111;
+	border: 1px solid #111;
 	text-align: center;
 	cursor: pointer;
 }
 
-.form-buttons{
+.form-buttons {
 	display: flex;
 	gap: 10px;
 	margin-top: 10px;
 }
 
-.form-buttons button{
+.form-buttons button {
 	/* background-color: #555; */
 	flex: 1;
 	padding: 12px;
-	border:none;
+	border: none;
 	border-radius: 15px;
 	cursor: pointer;
 }
 
-#registerButton{
+#registerButton {
 	background-color: #777;
 	color: #fff;
 }
 
-#registerButton:hover{
+#registerButton:hover {
 	background-color: #111;
 	color: #fff;
 }
@@ -153,33 +155,36 @@ body{
 ---------------*/
 
 
-.list-header{
+.list-header {
 	max-width: 900px;
 	margin: 30px auto 0;
 	padding: 0 20px;
-
 	display: flex;
-	justify-content:space-between;
+	justify-content: space-between;
 	align-items: center;
 	/* background-color: #adf; */
 }
 
-.list-header{
+/* .list-header{
+	margin: 0;
+} */
+
+.list-header h2 {
 	margin: 0;
 }
 
-.logout-link{
+.logout-link {
 	color: #777;
 	font-size: 12px;
 	text-decoration: none;
 }
 
-.logout-link:hover{
+.logout-link:hover {
 	color: #111;
 }
 
 
-.watch-list{
+.watch-list {
 	width: 100%;
 	/* background-color: #aea; */
 	max-width: 900px;
@@ -191,11 +196,11 @@ body{
 	gap: 12px;
 }
 
-.watch-card{
+.watch-card {
 	display: flex;
 	justify-content: space-between;
-		/* background-color: #99a; */
-		background-color: #fff;
+	/* background-color: #99a; */
+	background-color: #fff;
 	align-items: center;
 
 	border: 1px solid #ddd;
@@ -206,14 +211,14 @@ body{
 	cursor: pointer;
 }
 
-.watch-info{
+.watch-info {
 	background-color: #fff;
 	flex: 1;
 	color: #111;
 	text-decoration: none;
 }
 
-.watch-info .brand{
+.watch-info .brand {
 	margin: 0 0 5px;
 	/* 次ここから */
 	font-size: 11px;
@@ -221,39 +226,46 @@ body{
 	color: #777;
 }
 
-.watch-info h3{
+.watch-info h3 {
 	margin: 0 0 10px;
 	/* background-color: #e99; */
 	font-size: 18px;
 }
 
-.watch-meta{
+.watch-meta {
 	display: flex;
+	align-items: center;
 	/* background-color: #699; */
 	gap: 10px;
 	font-size: 12px;
 	color: #777;
 }
 
-.watch-meta span:first-child{
+/* .watch-meta span:first-child {
+	border: 1px solid #ddd;
+	border-radius: 10px;
+	padding: 3px 8px;
+} */
+
+.watch-meta .drive-type{
 	border:1px solid #ddd;
-	border-radius:10px;
+	border-radius: 10px;
 	padding: 3px 8px;
 }
 
-.watch-action{
+.watch-action {
 	margin-left: 15px;
 	cursor: default;
 }
 
-@media (min-width:800px){
-	.watch-list{
+@media (min-width:800px) {
+	.watch-list {
 		grid-template-columns: repeat(2, 1fr);
 	}
 }
 
-.fab{
-	position:fixed;
+.fab {
+	position: fixed;
 	right: 25px;
 	bottom: 25px;
 
@@ -265,7 +277,7 @@ body{
 	align-items: center;
 
 	background-color: #111;
-	color:#fff;
+	color: #fff;
 
 	border-radius: 50%;
 
@@ -275,8 +287,9 @@ body{
 	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-.watch-action button, .used-button{
-	width:60px;
+.watch-action button,
+.used-button {
+	width: 60px;
 	height: 60px;
 
 	border: none;
@@ -290,30 +303,32 @@ body{
 	justify-content: center;
 	align-items: center;
 
-	cursor:default;
+	cursor: default;
 }
 
-.watch-action button{
+.watch-action button {
 	font-size: 20px;
+	/* cursor: pointer; */
 }
 
-.watch-action button span{
+
+.watch-action button span {
 	font-size: 10px;
 }
 
-.used-button{
+.used-button {
 	font-size: 24px;
 }
 
-.battery-button{
+.battery-button {
 	width: 60px;
 	height: 60px;
 
-	border:1px solid #ddd;
-	border-radius:50%;
+	border: 1px solid #ddd;
+	border-radius: 50%;
 
 	background-color: #fff;
-	color:#777;
+	color: #777;
 
 	display: flex;
 	justify-content: center;
@@ -321,58 +336,66 @@ body{
 	font-size: 12px;
 }
 
-.detail-container{
+.detail-container {
 	width: 100%;
 	max-width: 640px;
 	margin: 0 auto;
 	padding: 12px 8px 40px;
 }
 
-.detail-header{
+.detail-header {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
 	margin-bottom: 28px;
 }
 
-.list-link,.edit-link{
+.list-link,
+.edit-link {
 	color: #555;
 	font-size: 13px;
 	text-decoration: none;
 }
 
-.detail-title{
+.detail-title {
 	margin-bottom: 18px;
 }
 
-.detail-title .brand{
+.detail-title .brand {
 	margin: 0 0 5px;
 	font-size: 11px;
 	letter-spacing: 2px;
 }
 
-.detail-title h2{
+.detail-title h2 {
 	margin: 0 0 8px;
 	font-size: 25px;
 	font-weight: 500;
-	color: #777;;
+	color: #777;
+	;
 }
 
-use-status{
+.use-status {
 	margin: 0;
-	font-size: 13px;
+	padding: 0;
+	border: none;
+	font-size: 12px;
 	color: #777;
 }
 
 /* 稼働記録ボタン */
-.detail-use-form{
+.detail-use-form {
 	margin-bottom: 26px;
 }
 
-.detail-use-button{
+.detail-use-form.recorded{
+	margin-bottom: 0;
+}
+
+.detail-use-button {
 	width: 100%;
 	padding: 13px;
-	border: none;
+	border: 2px solid transparent;
 	border-radius: 15px;
 	background-color: #222;
 	color: #fff;
@@ -381,11 +404,11 @@ use-status{
 }
 
 /* クォーツ表示 */
-.detail-battery-button{
+.detail-battery-button {
 	width: 100%;
 	margin-bottom: 26px;
 	padding: 13px;
-	border:1px solid #ddd;
+	border: 1px solid #ddd;
 	border-radius: 15px;
 	background-color: #fff;
 	color: 777;
@@ -394,14 +417,14 @@ use-status{
 }
 
 /* 時計情報 */
-.detail-info{
+.detail-info {
 	background-color: #fff;
-	border:1px solid #ddd;
+	border: 1px solid #ddd;
 	border-radius: 15px;
 	overflow: hidden;
 }
 
-.detail-row{
+.detail-row {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -411,26 +434,26 @@ use-status{
 	font-size: 12px;
 }
 
-.detail-row:last-child{
+.detail-row:last-child {
 	border-bottom: none;
 }
 
-.detail-label{
-	color:#777;
-}
-
-/* メモ */
-.detail-memo{
-	margin-top: 20px;
-}
-
-.memo-label{
-	margin-bottom: 0 0 6px;
-	font-size:11px;
+.detail-label {
 	color: #777;
 }
 
-.memo-box{
+/* メモ */
+.detail-memo {
+	margin-top: 20px;
+}
+
+.memo-label {
+	margin-bottom: 0 0 6px;
+	font-size: 11px;
+	color: #777;
+}
+
+.memo-box {
 	min-height: 55px;
 	padding: 15px;
 	background-color: #fff;
@@ -440,11 +463,11 @@ use-status{
 }
 
 /* 削除 */
-.delete-form{
+.delete-form {
 	margin-top: 26px;
 }
 
-.delete-button{
+.delete-button {
 	width: 100%;
 	padding: 12px;
 	border: 1px solid #ddd;
@@ -455,14 +478,14 @@ use-status{
 	cursor: pointer;
 }
 
-.detail-used-button{
+.detail-used-button {
 	width: 100%;
 	margin-bottom: 26px;
 	padding: 13px;
 	border: none;
 	border-radius: 15px;
 	background-color: transparent;
-	border:2px solid #ddd;
+	border: 2px solid #ddd;
 	background-color: #fff;
 	color: #777;
 	text-align: center;
@@ -472,7 +495,7 @@ use-status{
 /* ----------------
 ログイン画面
 -----------------*/
-.login-container{
+.login-container {
 	width: 100%;
 	max-width: 400px;
 	margin: 80px auto;
@@ -485,15 +508,15 @@ use-status{
 	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
 }
 
-.login-container h1{
+.login-container h1 {
 	margin: 0;
 	text-align: center;
 	/* background-color: #423; */
 	font-size: 26px;
-	color:#111;
+	color: #111;
 }
 
-.login-subtitle{
+.login-subtitle {
 	margin: 8px 0 30px;
 	text-align: center;
 	font-size: 13px;
@@ -502,8 +525,8 @@ use-status{
 	/* background-color: #ddf; */
 }
 
-.login-button{
-	width:100%;
+.login-button {
+	width: 100%;
 	padding: 12px;
 
 	border: none;
@@ -516,23 +539,23 @@ use-status{
 	cursor: pointer;
 }
 
-.login-button:hover{
-	opacity:0.8;
+.login-button:hover {
+	opacity: 0.8;
 }
 
-.login-error{
+.login-error {
 	margin: 0 0 15px;
 	font-size: 13px;
 	color: #c00;
 }
 
-.logout-message{
+.logout-message {
 	margin: 0 0 15px;
 	font-size: 13px;
 	color: #555;
 }
 
-.error-message{
+.error-message {
 	margin: 6px 0 0;
 	font-size: 12px;
 	color: #c00;
