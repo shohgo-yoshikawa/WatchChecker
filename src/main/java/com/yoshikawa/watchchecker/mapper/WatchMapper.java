@@ -56,6 +56,7 @@ public interface WatchMapper{
 				model_name,
 				drive_type,
 				model_number,
+				last_used_at,
 				last_maintenance_at,
 				battery_updated_at,
 				memo
@@ -65,6 +66,7 @@ public interface WatchMapper{
 				#{modelName},
 				#{driveType},
 				#{modelNumber},
+				#{lastUsedAt},
 				#{lastMaintenanceAt},
 				#{batteryUpdatedAt},
 				#{memo}
