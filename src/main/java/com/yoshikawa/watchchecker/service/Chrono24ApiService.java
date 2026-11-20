@@ -41,19 +41,26 @@ public class Chrono24ApiService {
     public Chrono24ApiService(WatchMarketPriceMapper marketPriceMapper) {
         this.marketPriceMapper = marketPriceMapper;
     }
+    
 
-    // Chrono24から時計の価格を取得する
-    public Map<String, Object> getMedianPrice(Integer watchId, String reference) {
+    // Chrono24で時計を検索する
+    // japanOnlyがtrueなら日本国内に限定して検索する
+    private JsonNode searchChrono24(String reference, boolean japanOnly) {
 
-        // APIのURLと検索条件を設定
-        URI uri = UriComponentsBuilder
+        // APIのURLと基本的な検索条件を設定
+        UriComponentsBuilder builder = UriComponentsBuilder
                 .fromUriString("https://api.api.sh/chrono24/v1/search")
                 .queryParam("q", reference)
                 .queryParam("condition", "used")
                 .queryParam("currency", "USD")
-                .queryParam("dealer_country", "JP")
-                .queryParam("in_stock", "true")
-                .build()
+                .queryParam("in_stock", "true");
+
+        // 日本国内限定の場合だけ検索条件を追加
+        if (japanOnly) {
+            builder.queryParam("dealer_country", "JP");
+        }
+
+        URI uri = builder.build()
                 .encode()
                 .toUri();
 
@@ -63,7 +70,7 @@ public class Chrono24ApiService {
 
         HttpEntity<Void> request = new HttpEntity<>(headers);
 
-        // GETリクエストを送信してJSONを取得
+        // GETリクエストを送信
         ResponseEntity<JsonNode> response = restTemplate.exchange(
                 uri,
                 HttpMethod.GET,
@@ -77,10 +84,34 @@ public class Chrono24ApiService {
             throw new IllegalStateException("APIからデータを取得できませんでした");
         }
 
-        // 取得した商品の価格をリストに格納
-        List<BigDecimal> prices = new ArrayList<>();
+        return body;
+    }
+
+ 
+
+    // Chrono24から時計の価格を取得する
+    public Map<String, Object> getMedianPrice(Integer watchId, String reference) {
+
+        // まず日本国内の中古時計を検索
+        JsonNode body = searchChrono24(reference, true);
 
         JsonNode items = body.path("items");
+
+        // 海外検索に切り替えたかどうかを記録
+        boolean overseasSearch = false;
+
+        // 国内の出品が0件なら海外も含めて再検索
+        if (!items.isArray() || items.size() == 0) {
+
+            body = searchChrono24(reference, false);
+
+            items = body.path("items");
+
+            overseasSearch = true;
+        }
+
+        // 取得した商品の価格をリストに格納
+        List<BigDecimal> prices = new ArrayList<>();
 
         for (JsonNode item : items) {
 
@@ -137,7 +168,12 @@ public class Chrono24ApiService {
                     .multiply(exchangeRate)
                     .setScale(0, RoundingMode.HALF_UP);
         }
-
+        
+     // 相場の取得元を判定
+        String source = overseasSearch
+                ? "Chrono24 Global"
+                : "Chrono24 JP";
+        
         // React側に返すデータ
         Map<String, Object> result = new LinkedHashMap<>();
 
@@ -148,6 +184,7 @@ public class Chrono24ApiService {
         result.put("exchangeRate", exchangeRate);
         result.put("exchangeRateDate", exchangeRateDate);
         result.put("medianPriceJpy", medianPriceJpy);
+        result.put("source", source);
 
         // 中古価格が取得できなければ、履歴を保存せず終了
         if (medianPriceJpy == null) {
@@ -187,8 +224,8 @@ public class Chrono24ApiService {
         currentPrice.setMedianPriceUsd(medianPrice);
         currentPrice.setExchangeRate(exchangeRate);
         currentPrice.setListingCount(prices.size());
-        currentPrice.setSource("Chrono24");
-
+        currentPrice.setSource(source);
+        
         marketPriceMapper.insert(currentPrice);
 
         // Reactに前回価格と価格差を返す
