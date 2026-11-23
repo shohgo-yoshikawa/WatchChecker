@@ -1,14 +1,13 @@
-# Java 21の開発環境
-FROM eclipse-temurin:21-jdk AS build
+# MavenとJava 21が入った開発環境
+FROM maven:3.9.16-eclipse-temurin-21 AS build
 
 WORKDIR /app
 
 # プロジェクトのファイルをコピー
 COPY . .
 
-# Maven Wrapperに実行権限を付与してビルド
-RUN chmod +x mvnw && ./mvnw -B -DskipTests package
-
+# Spring Bootをビルド
+RUN mvn -B -DskipTests package
 
 # 実行専用のJava環境
 FROM eclipse-temurin:21-jre
