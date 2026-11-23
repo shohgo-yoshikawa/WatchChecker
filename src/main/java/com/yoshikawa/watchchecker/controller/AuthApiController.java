@@ -45,7 +45,6 @@ public class AuthApiController {
                     .body(Map.of("message", "ログインIDとパスワードを入力してください"));
         }
 
-        // ログインIDから管理者情報を取得
         Admin admin = adminMapper.findByLoginId(loginId);
 
         // パスワードを照合
