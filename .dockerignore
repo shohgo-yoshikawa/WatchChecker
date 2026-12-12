@@ -3,3 +3,17 @@ target/
 .DS_Store
 .idea/
 .vscode/
+
+# Local configuration and secrets
+**/application.properties
+**/.env
+**/.env.*
+!**/.env.example
+
+# Database dumps and private keys
+**/*.sql
+**/*.dump
+**/*.pem
+**/*.key
+**/*.p12
+**/*.jks
